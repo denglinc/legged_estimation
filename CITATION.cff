@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "Citation metadata for legged_estimation."
+title: "legged_estimation"
+type: software
+version: "0.1.0"
+authors:
+  - family-names: Cheng
+    given-names: Denglin
+  - family-names: Kang
+    given-names: Jiarong
+  - family-names: Xiong
+    given-names: Xiaobin
+repository-code: "https://github.com/denglinc/legged_estimation"
+url: "https://denglinc.github.io/legged_estimation/"
+license: BSD-3-Clause
+preferred-citation:
+  type: conference-paper
+  title: "Simultaneous Calibration of Noise Covariance and Kinematics for State Estimation of Legged Robots via Bi-level Optimization"
+  authors:
+    - family-names: Cheng
+      given-names: Denglin
+    - family-names: Kang
+      given-names: Jiarong
+    - family-names: Xiong
+      given-names: Xiaobin
+  collection-title: "Proceedings of the IEEE International Conference on Robotics and Automation (ICRA)"
+  year: 2026
+  start: 2441
+  end: 2448
+  doi: "10.1109/ICRA57385.2026.11697412"
+  identifiers:
+    - type: arxiv
+      value: "2510.11539"
