@@ -1,0 +1,32 @@
+# Take 2 of the BeyondMimic ablation's arma10 bag of a 29-DoF G1 as the estimators read it (SOURCE.md),
+# written by scripts/import_bag.py --takes. Times are in seconds from the take's first cycle (dt 2 ms).
+name: g1_arma10_take2
+version: 1
+robot: g1_29dof
+adapter: rosbag
+store: g1_arma10_take2.zarr
+# The unit's IMU mounting, datasets/g1_walk/dataset.yaml's: the truth's feet are placed with it.
+overrides:
+  imu:
+    mounting_rpy_rad: [-0.0228585694737, 0.0267719215062, -0.000923111872717]
+# Still from 0.5 s: every 0.1 s bin with the truth's speed under 0.05 m/s and
+# the gyro's norm under 0.03 rad/s at their 95th percentiles (mocap_truth.py measured_still).
+still_window_s: [0.5, 7.4]
+evaluation:
+  # the truth is the take's (scripts/mocap_truth.py), its velocity and attitude noise as B1's motion capture's.
+  # The skill from 0.5 s before the truth's body first turns faster than 0.3 rad/s
+  # or moves faster than 0.1 m/s, to the take's last whole tenth of a second.
+  timeline_s:
+    stand: [0.5, 7.4]
+    skill: [7.4, 14.6]
+  truth_velocity_std_mps: 7.0e-3
+  truth_attitude_std_deg: 0.1
+  drift_window_s: 2.0
+  drift_min_distance_m: 0.5
+  yaw_align_s: 1.0
+  tilt_offset_s: 1.0
+  tilt_two_offset_every_s: 5.0e-2
+  tilt_nees_two_offset_every_s: 2.4e-2
+  first_part_s: 4.9  # from the run's start through the skill's start
+  bias_settle_s: 2.0
+  results_segment: skill
