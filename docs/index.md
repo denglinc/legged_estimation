@@ -8,7 +8,7 @@
 - **Extended Kalman filters** ({doc}`source/ekf/index`): Bloesch Observability-Constrained EKF (`bloesch_ekf`) and Hartley $SE_{2+m}(3)$ Contact-Aided Right-Invariant EKF (`hartley_inekf`).
 - **Moving horizon estimators and solvers** ({doc}`source/mhe/index`, {doc}`source/mhe/solvers`): Sliding-window Bloesch MHE (`bloesch_mhe`) and Hartley InMHE (`hartley_inmhe`) with QR arrival-cost marginalization, solved via a `C++17` `Eigen` Chain-QR Gauss–Newton kernel (`0` heap allocations after initialization), `NumPy` reference Gauss–Newton, `CasADi`/`Fatrop`, or `acados`.
 - **Noise covariance calibration** ({doc}`source/calibration/index`): `JAX` (`float64`) forward-mode AD EKF and Implicit Function Theorem MHE twins optimized against motion-capture velocity and tilt errors using gauge-projected trust-region Levenberg–Marquardt and 1D velocity NEES bisection.
-- **Datasets and benchmarks** ({doc}`source/results/index`): `datasets/b1/` (Unitree B1 quadruped, 216 s at 200 Hz) and 33 non-fallen OptiTrack trajectories in `datasets/g1_*/` (Unitree G1 29-DoF humanoid, 500 Hz) tracked via Git LFS, with local import of raw BeyondMimic ROS 2 bags via `scripts/import_takes.py`.
+- **Datasets and benchmarks** ({doc}`source/results/index`): `datasets/b1/` (Unitree B1 quadruped, 216 s at 200 Hz) and `datasets/g1/` (33 non-fallen BeyondMimic Unitree G1 29-DoF OptiTrack trajectories, 500 Hz) tracked via Git LFS, with local import of raw BeyondMimic ROS 2 bags via `scripts/import_takes.py`.
 - **Deployment** ({doc}`source/deployment`): Python `OnlineEstimator`, standalone `C++17` `deploy/online_core/`, and ROS 2 Jazzy `ros2_control` `ChainableControllerInterface` plugin for `legged_control2` (`deploy/ros2/`).
 
 ## Scope and Limitations

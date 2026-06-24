@@ -27,7 +27,7 @@ from legged_estimation.data import rosbag
 from legged_estimation.data.log import Recording, stale_mask
 from legged_estimation.data.preprocessing import still_window
 from legged_estimation.models.sensors import GRAVITY_NORM
-from legged_estimation.paths import DATASETS
+from legged_estimation.paths import dataset_dir
 from legged_estimation.pipeline import load_recording
 
 CHECKS = ("audit",)
@@ -259,7 +259,7 @@ def main() -> int:
     parser.add_argument("--span", type=float, default=3.0, help="the largest shift tried, samples")
     parser.add_argument("--step", type=float, default=0.1, help="the shifts' spacing, samples")
     args = parser.parse_args()
-    if not (DATASETS / args.target / "dataset.yaml").exists():
+    if not (dataset_dir(args.target) / "dataset.yaml").exists():
         raise SystemExit(f"no dataset {args.target}")
     recording = load_recording(args.target)
     record = provenance.start("g1", f"audit-{args.target}", config=vars(args), argv=sys.argv,

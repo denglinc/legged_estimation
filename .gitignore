@@ -19,10 +19,12 @@ tmp_casadi_compiler_shell*
 jit_tmp*
 # A dataset copy must never bring CAEKF's self-link along (rsync --exclude='/data').
 /datasets/*/data
+/datasets/*/*/data
 
 # local archives of a dataset (not part of the tree)
 datasets/*.zip
 
 # Locally imported third-party datasets and robot models without redistribution terms
-/datasets/g1_*/
+/datasets/g1_*
+/datasets/g1/g1_*
 /robots/g1_23dof/

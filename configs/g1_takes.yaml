@@ -1,6 +1,6 @@
 # The G1's mocap takes (scripts/import_takes.py): each of the BeyondMimic ablation's bags with its OptiTrack takes,
 # imported with scripts/import_bag.py --takes, all of a bag's takes aligned and calibrated together, one dataset each,
-# datasets/g1_<bag>_take<i>. The origin bag is left out: its takes were recorded about 78 minutes before it began, and
+# datasets/g1/g1_<bag>_take<i>. The origin bag is left out: its takes were recorded about 78 minutes before it began, and
 # no bag of their session is in the archive. The split is by bag, so that no held-out take shares a bag's calibration
 # with a training one: one bag of each of the ablation's families held out (armature, the noise's frequency, the
 # policy's gains and attitude, the delay, the history), 15 of the 42 takes.

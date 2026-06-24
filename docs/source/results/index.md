@@ -3,7 +3,7 @@
 This section reports hardware evaluation metrics for all four estimators (`bloesch_ekf`, `hartley_inekf`, `bloesch_mhe`, `hartley_inmhe`), all four MHE solver backends, and the `JAX` noise covariance calibration pipeline across two legged platforms:
 
 - **Unitree B1 (`12-DoF` Quadruped, `200 Hz`)**: A `216 s` hardware recording (`datasets/b1/`, tracked via Git LFS) covering stationary standing, body posture motions, and a `158 s` continuous trot with motion-capture ground truth.
-- **Unitree G1 (`29-DoF` & `23-DoF` Humanoid, `500 Hz`)**: 48 [BeyondMimic](https://beyondmimic.github.io/) hardware logs comprising 42 OptiTrack motion-capture takes (27 training / 15 held-out; 33 non-fallen takes bundled in `datasets/g1_*/` via Git LFS) and 6 truth-free dynamic logs (`walk`, `run`, `side_flip`, `double_high_kick`, `tkd_clip1`, `merge2`).
+- **Unitree G1 (`29-DoF` & `23-DoF` Humanoid, `500 Hz`)**: 48 [BeyondMimic](https://beyondmimic.github.io/) hardware logs comprising 42 OptiTrack motion-capture takes (27 training / 15 held-out; 33 non-fallen takes bundled in `datasets/g1/` via Git LFS) and 6 truth-free dynamic logs (`walk`, `run`, `side_flip`, `double_high_kick`, `tkd_clip1`, `merge2`).
 
 ## Summary Metrics
 

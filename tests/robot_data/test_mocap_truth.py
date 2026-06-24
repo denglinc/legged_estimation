@@ -17,7 +17,7 @@ import pytest
 from scipy.spatial.transform import Rotation
 
 from legged_estimation.data.dataset import is_lfs_pointer
-from legged_estimation.paths import DATASETS
+from legged_estimation.paths import DATASETS, dataset_dir, iter_dataset_dirs
 
 DT = 2e-3
 
@@ -141,8 +141,10 @@ def test_the_still_window_is_the_first_still_run_and_the_skill_starts_before_the
 
 
 def _takes() -> list[str]:
-    return sorted(d.name for d in DATASETS.glob("g1_*_take*")
-                  if (d / "dataset.yaml").exists() and (d / f"{d.name}.zarr" / "data" / "state").exists())
+    return [d.name for d in iter_dataset_dirs(DATASETS)
+            if "_take" in d.name and d.name.startswith("g1_")
+            and (d / f"{d.name}.zarr" / "data" / "state").exists()
+            and "calibration" in (d / f"{d.name}.zarr" / ".zattrs").read_text()]
 
 
 @pytest.mark.g1
@@ -155,7 +157,7 @@ def test_each_takes_truth_is_read_with_its_calibrations_account(name):
     at the toe, the descriptions' contact point, which rolls in stance, their median speed is 0.2 to 5.8 cm/s (below the
     ankle on the arma0 takes it was under 1). The bounds catch a broken calibration, not the contact point's choice.
     """
-    store = DATASETS / name / f"{name}.zarr"
+    store = dataset_dir(name) / f"{name}.zarr"
     if is_lfs_pointer(store / ".zattrs"):
         pytest.skip(f"datasets/{name} holds no data here (git lfs pull)")
     from legged_estimation.pipeline import load_recording

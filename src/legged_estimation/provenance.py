@@ -27,7 +27,7 @@ from pathlib import Path
 import yaml
 
 from legged_estimation.digests import NATIVE_PREFIXES, cpp_tree_digest, mapped_libraries, sha256  # noqa: F401
-from legged_estimation.paths import DATASETS, REPO_ROOT, RESULTS, ROBOTS, has_source_tree
+from legged_estimation.paths import REPO_ROOT, RESULTS, ROBOTS, dataset_dir, has_source_tree
 
 SCHEMA = 2
 GENERATED_PREFIXES = ("liblegged", "libacados_ocp_solver")  # what the build cache made
@@ -74,7 +74,7 @@ def input_digests(dataset: str | None = None, robot: str | None = None) -> dict:
     """
     files = []
     if dataset is not None:
-        d = DATASETS / dataset
+        d = dataset_dir(dataset)
         files += [d / name for name in ("MANIFEST.sha256", "dataset.yaml")]
     if robot is not None:
         r = ROBOTS / robot

@@ -20,7 +20,7 @@ import pytest
 from legged_estimation.config import load_yaml
 from legged_estimation.data.preprocessing import still_window
 from legged_estimation.online import OnlineEstimator, Reading, StartRefused
-from legged_estimation.paths import DATASETS
+from legged_estimation.paths import dataset_dir
 from legged_estimation.pipeline import (build_estimator, build_inputs, initial_estimate, load_recording, make_run,
                                         run_values)
 
@@ -94,7 +94,7 @@ def _compare(dataset: str, robot: str, estimator: str, solver: str, steps: int, 
     assert (inputs.contact[window] != inputs.contact[k0]).any(), "the window holds no contact change"
     if drop:
         assert (inputs.kin_use[window] != ~inputs.joint_stale[window, None]).any(), "no repeat with a leg in swing"
-    overrides = load_yaml(DATASETS / dataset / "dataset.yaml").get("overrides")
+    overrides = load_yaml(dataset_dir(dataset) / "dataset.yaml").get("overrides")
     online = OnlineEstimator(robot, estimator, solver, overrides=overrides)
     _check_against(online, _readings(recording.sensors, start, k0 + steps, drop), inputs, reference, start, k0, steps)
 
@@ -137,20 +137,28 @@ def test_a_takes_own_cycles_placed_by_their_counter_are_its_stores_grid():
 
     from legged_estimation.data import rosbag
 
-    recording = _recording("g1_arma0_take1")
+    name = "g1_arma0_take1"
+    recording = _recording(name)
+    group = zarr.open_group(str(recording.spec.directory / recording.spec.store), mode="r")
+    if "stamp_ns" not in group["data/sensor"]:
+        name = "g1_walk"
+        recording = _recording(name)
+        group = zarr.open_group(str(recording.spec.directory / recording.spec.store), mode="r")
+        if "stamp_ns" not in group["data/sensor"]:
+            pytest.skip("no raw-cycle rosbag store with data/sensor/stamp_ns is present locally")
     log, spec = recording.sensors, recording.spec
-    stamps = np.asarray(zarr.open_group(str(spec.directory / spec.store), mode="r")["data/sensor/stamp_ns"][:])
+    stamps = np.asarray(group["data/sensor/stamp_ns"][:])
     slots, _ = rosbag.grid_indices(stamps, log.dt)
     assert len(slots) < log.steps  # the store has dropped cycles
     _, inputs = build_inputs(replace(recording, truth=None))
-    config = make_run("online", "take", "g1_arma0_take1", "hartley_inekf", "none", "origin")
+    config = make_run("online", "take", name, "hartley_inekf", "none", "origin")
     values = run_values(config)
     k0, x0, P0 = initial_estimate(config, replace(recording, truth=None), inputs, values)
     reference = build_estimator(config, values)
     reference.start(x0, P0)
     start, steps = still_window(log, spec).start, 9100
     online = OnlineEstimator("g1_29dof", "hartley_inekf",
-                             overrides=load_yaml(DATASETS / "g1_arma0_take1" / "dataset.yaml")["overrides"])
+                             overrides=load_yaml(dataset_dir(name) / "dataset.yaml").get("overrides"))
     readings = (Reading(t=s * 1e-9, q=log.q_joint[k], qd=log.qd_joint[k], tau=log.tau_joint[k], acc=log.acc[k],
                         gyro=log.gyro[k], cycle=int(k)) for s, k in zip(stamps, slots, strict=True)
                 if start <= k < k0 + steps)

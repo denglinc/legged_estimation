@@ -48,6 +48,10 @@ from mcap.reader import NonSeekingReader
 from mcap_ros2.decoder import DecoderFactory
 
 REPO = Path(__file__).resolve().parents[1]
+
+
+def _target_dir(name: str) -> Path:
+    return REPO / "datasets" / "g1" / name if name.startswith("g1_") else REPO / "datasets" / name
 NAMES = "/controller_manager/introspection_data/names"
 VALUES = "/controller_manager/introspection_data/values"
 FULL = "/controller_manager/introspection_data/full"  # each cycle's names with its values, where the bag has it
@@ -355,7 +359,8 @@ def take_dataset_yaml(name: str, args: argparse.Namespace, mounting: tuple, stil
         f"# written by scripts/import_bag.py --takes. Times are in seconds from the take's first cycle "
         f"(dt {round(dt * 1000, 3):g} ms).",
         f"name: {name}", "version: 1", f"robot: {args.robot}", "adapter: rosbag", f"store: {name}.zarr",
-        f"# The unit's IMU mounting, datasets/{args.settings_of}/dataset.yaml's: the truth's feet are placed with it.",
+        f"# The unit's IMU mounting, {_target_dir(args.settings_of).relative_to(REPO)}/dataset.yaml's: "
+        "the truth's feet are placed with it.",
         "overrides:", "  imu:", f"    mounting_rpy_rad: [{', '.join(repr(float(v)) for v in mounting)}]",
         f"# Still from {s0} s: every {mt.STILL_BIN_S} s bin with the truth's speed under {mt.STILL_SPEED_MPS} m/s and",
         f"# the gyro's norm under {mt.STILL_RATE_RADPS} rad/s at their 95th percentiles "
@@ -389,9 +394,10 @@ def take_source_md(name: str, source: dict, take: dict, checks: dict, has_truth:
     Returns:
         - text: formatted Markdown contents
     """
+    rel = _target_dir(name).relative_to(REPO).as_posix()
     rows = [("source", f"`{source['archive']}`, sha256 `{source['archive_sha256']}`"),
             ("bag", f"`{source['member']}`"), ("take", f"`{take['member']}`"), ("command", f"`{command}`"),
-            ("check", f"`cd datasets/{name} && sha256sum --strict -c MANIFEST.sha256`"),
+            ("check", f"`cd {rel} && sha256sum --strict -c MANIFEST.sha256`"),
             ("clock", f"offset {take['offset']:+.4f} s from the mocap PC's clock to the stamps, the two rates' "
                       f"magnitudes correlating at {take['correlation']:.5f}"),
             ("truth", "kept" if has_truth else f"left out: {why}")]
@@ -466,7 +472,7 @@ def take_datasets(args: argparse.Namespace, archive: zipfile.ZipFile, bag: dict,
         still_s = take["still_s"] or mt.STILL_S
         end_s = int(len(take["t_grid"]) * dt * 10) / 10.0
         skill = mt.skill_start(truth, dt, still_s[1])
-        directory = REPO / "datasets" / name
+        directory = _target_dir(name)
         store = directory / f"{name}.zarr"
         if store.exists():
             raise SystemExit(f"{store} exists: a store is written once")
@@ -511,7 +517,7 @@ def main() -> int:
     args = parser.parse_args()
     if args.takes and args.zip is None:
         raise SystemExit("--takes reads its takes from the --zip archive")
-    directory = REPO / "datasets" / args.name
+    directory = _target_dir(args.name)
     store = directory / f"{args.name}.zarr"
     if not args.takes and store.exists():
         raise SystemExit(f"{store} exists: a store is written once")

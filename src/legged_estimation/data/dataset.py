@@ -23,7 +23,7 @@ from pathlib import Path
 
 from legged_estimation.config import Reader, load_yaml
 from legged_estimation.models.sensors import ImuNoise, KinematicNoise, SlipNoise
-from legged_estimation.paths import DATASETS, ROBOTS
+from legged_estimation.paths import DATASETS, ROBOTS, dataset_dir
 
 # which raw IMU sample interval k holds: the one nearest its middle once the lag is removed, or the reading of t_k, for
 # an IMU read with the joints (lag 0; data/preprocessing.py hold_offset)
@@ -290,8 +290,9 @@ def load_dataset_spec(name: str, datasets_dir: Path = DATASETS, robot: str | Non
     Returns:
         - spec: merged dataset specification
     """
-    directory = Path(datasets_dir) / name
-    r = Reader(load_yaml(directory / "dataset.yaml"), f"datasets/{name}/dataset.yaml")
+    directory = dataset_dir(name, datasets_dir)
+    rel = directory.relative_to(datasets_dir)
+    r = Reader(load_yaml(directory / "dataset.yaml"), f"datasets/{rel.as_posix()}/dataset.yaml")
     if r.str("name") != name:
         raise ValueError(f"{r.where}: name must be {name!r}")
     version = r.int("version", minimum=1)

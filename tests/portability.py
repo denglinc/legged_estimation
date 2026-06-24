@@ -20,7 +20,7 @@ from pathlib import Path
 
 from legged_estimation import provenance
 from legged_estimation.data.dataset import is_lfs_pointer
-from legged_estimation.paths import DATASETS, REPO_ROOT, machine
+from legged_estimation.paths import DATASETS, REPO_ROOT, iter_dataset_dirs, machine
 
 NEEDS = ("gn", "fatrop", "acados", "machine", "b1", "g1")
 
@@ -58,10 +58,11 @@ def missing(need: str) -> tuple[str, ...]:
         attrs = DATASETS / "b1" / "b1.zarr" / ".zattrs"
         out = [] if attrs.exists() and not is_lfs_pointer(attrs) else ["datasets/b1/b1.zarr (git lfs pull)"]
     elif need == "g1":
-        has_g1 = DATASETS.is_dir() and any(
-            (d / f"{d.name}.zarr" / ".zattrs").exists() and not is_lfs_pointer(d / f"{d.name}.zarr" / ".zattrs")
-            for d in DATASETS.glob("g1_*"))
-        out = [] if has_g1 else ["datasets/g1_* (scripts/import_takes.py)"]
+        has_g1 = any(
+            d.name.startswith("g1_") and (d / f"{d.name}.zarr" / ".zattrs").exists()
+            and not is_lfs_pointer(d / f"{d.name}.zarr" / ".zattrs")
+            for d in iter_dataset_dirs(DATASETS))
+        out = [] if has_g1 else ["datasets/g1/g1_* (git lfs pull or scripts/import_takes.py)"]
     else:
         raise ValueError(f"no need {need!r}; the needs are {NEEDS}")
     return tuple(out)

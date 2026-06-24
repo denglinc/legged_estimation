@@ -53,7 +53,7 @@ $$
 
 ## 2. Multi-Take Batch Calibration on Unitree G1 (`differentiable/takes.py`)
 
-Unitree G1 motion-capture supervision spans 42 short recordings (`4–27 s` each: stationary standing followed by a `2–9 s` dynamic skill), partitioned in `configs/g1_takes.yaml` into 27 training takes and 15 held-out takes (of which 33 non-fallen takes are bundled in `datasets/g1_*/` via Git LFS and the remainder can be imported from `Dataset_beyondmimic.zip` via `scripts/import_takes.py`).
+Unitree G1 motion-capture supervision spans 42 short recordings (`4–27 s` each: stationary standing followed by a `2–9 s` dynamic skill), partitioned in `configs/g1_takes.yaml` into 27 training takes and 15 held-out takes (of which 33 non-fallen takes are bundled in `datasets/g1/` via Git LFS and the remainder can be imported from `Dataset_beyondmimic.zip` via `scripts/import_takes.py`).
 
 ### Zero-$\delta t$ Padding for Single-Kernel `jax.vmap`
 

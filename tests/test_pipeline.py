@@ -24,7 +24,7 @@ from legged_estimation.inference.registry import solver_and_options
 from legged_estimation.lie import so3
 from legged_estimation.models.bloesch import state as bstate
 from legged_estimation.models.hartley import state as hstate
-from legged_estimation.paths import CONFIGS, DATASETS, ROBOTS
+from legged_estimation.paths import CONFIGS, DATASETS, ROBOTS, dataset_dir, iter_dataset_dirs
 from legged_estimation.pipeline import (build_estimator, load_policy, load_run, load_runs, make_run, resolved_solver,
                                         run_estimator, run_values)
 from legged_estimation.simulation.hartley import make_hartley
@@ -38,7 +38,7 @@ WINDOW_SOLVERS = {("reference_gn", "bloesch"): "ReferenceGN", ("reference_gn", "
                   ("fatrop", "bloesch"): "FatropBloesch", ("fatrop", "hartley"): "FatropHartley",
                   ("acados", "bloesch"): "AcadosBloesch", ("acados", "hartley"): "AcadosHartley"}
 POLICY = {"bloesch": "bloesch", "hartley": "converged"}  # the estimator files' policies
-G1 = sorted(p.parent.name for p in DATASETS.glob("g1_*/dataset.yaml"))
+G1 = [d.name for d in iter_dataset_dirs(DATASETS) if d.name.startswith("g1_")]
 
 
 def _matrix(tmp_path, groups: list, variants: dict | None = None):
@@ -409,7 +409,7 @@ def test_a_run_reads_its_robot_through_the_datasets_mounting():
     b1 = load_dataset_spec("b1")
     tilted = load_dataset_spec("b1", overrides={"imu": {"mounting_rpy_rad": [0.01, -0.02, 0.0]}})
     assert tilted.imu.mounting_rpy_rad == (0.01, -0.02, 0.0) and tilted.imu.lag_s == b1.imu.lag_s
-    if (DATASETS / "g1_walk" / "dataset.yaml").is_file():
+    if (dataset_dir("g1_walk") / "dataset.yaml").is_file():
         spec = load_dataset_spec("g1_walk")
         assert spec.imu.mounting_rpy_rad == (-0.0228585694737, 0.0267719215062, -0.000923111872717)
         flat = load_dataset_spec("g1_walk", overrides={"imu": {"mounting_rpy_rad": [0.0, 0.0, 0.0]}})

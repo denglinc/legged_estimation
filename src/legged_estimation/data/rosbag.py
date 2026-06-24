@@ -28,6 +28,7 @@ from __future__ import annotations
 import numpy as np
 import zarr
 
+from legged_estimation.data.b1 import quaternion_wxyz_to_matrix
 from legged_estimation.data.dataset import DatasetSpec, is_lfs_pointer
 from legged_estimation.data.log import Recording, SensorLog, Truth
 from legged_estimation.robot.description import RobotDescription
@@ -148,6 +149,8 @@ def load(spec: DatasetSpec, robot: RobotDescription) -> Recording:
         raise ValueError(f"{spec.name}: the store has no joints {missing} of {robot.name}")
     column = [joints.index(j) for j in robot.joint_names]
     sensor = root["data/sensor"]
+    if "stamp_ns" not in sensor:
+        return _load_gridded(spec, robot, root, attrs, sensor, column)
     stamps = np.asarray(sensor["stamp_ns"][:])
     k, _ = grid_indices(stamps, dt)
     cycle = cycle_of_grid(k)
@@ -167,6 +170,39 @@ def load(spec: DatasetSpec, robot: RobotDescription) -> Recording:
                     q_joint=read("joint_pos", column), contact_signal=signal, qd_joint=read("joint_vel", column),
                     tau_joint=read("joint_tau", column))
     truth = _truth(root, robot, len(cycle)) if "state" in root["data"] else None
+    return Recording(sensors=log, truth=truth, spec=spec)
+
+
+def _load_gridded(spec: DatasetSpec, robot: RobotDescription, root: zarr.Group, attrs: dict, sensor: zarr.Group,
+                  column: list[int]) -> Recording:
+    dt = float(attrs["dt"])
+    legs = list(attrs["leg_order"])
+    if sorted(legs) != sorted(robot.contact_names):
+        raise ValueError(f"store legs {legs} differ from robot contacts {robot.contact_names}")
+    leg = [legs.index(n) for n in robot.contact_names]
+    recorded = attrs.get("imu_mounting_rpy_rad")
+    if recorded is not None and tuple(float(v) for v in recorded) != tuple(robot.imu_rpy_rad):
+        raise ValueError(f"the store's truth places the contacts with the IMU mounted at {recorded} rad; the "
+                         f"description reads them at {list(robot.imu_rpy_rad)}")
+    t = np.asarray(root["data/time"][:], dtype=np.float64)
+    signal = np.asarray(sensor["foot_force"][:], dtype=np.float64)[:, leg] if "foot_force" in sensor else None
+    log = SensorLog(robot=robot, dt=dt, t=t, acc=np.asarray(sensor["imu_acc_b"][:], dtype=np.float64),
+                    gyro=np.asarray(sensor["imu_gyro_b"][:], dtype=np.float64),
+                    q_joint=np.asarray(sensor["joint_pos"][:], dtype=np.float64)[:, column], contact_signal=signal,
+                    qd_joint=np.asarray(sensor["joint_vel"][:], dtype=np.float64)[:, column],
+                    tau_joint=np.asarray(sensor["joint_tau"][:], dtype=np.float64)[:, column])
+    if "state" not in root["data"]:
+        return Recording(sensors=log, truth=None, spec=spec)
+    state = {k: np.asarray(v[:]) for k, v in root["data/state"].arrays()}
+    steps_ = len(t)
+    vk = attrs["velocity_kernel"]
+    coeffs = np.asarray(vk["coefficients"] if isinstance(vk, dict) else vk, dtype=np.float64)
+    truth = Truth(p=state["base_pos_w"], R_WB=quaternion_wxyz_to_matrix(state["base_quat_wxyz"]),
+                  v_w=state["base_linvel_w"], v_b=state["base_linvel_b"], w_b=state["base_angvel_b"],
+                  foot_contact_w=state["foot_contact_pos_w"].reshape(steps_, len(legs), 3)[:, leg],
+                  foot_contact_vel_w=state["foot_contact_vel_w"].reshape(steps_, len(legs), 3)[:, leg],
+                  foot_w=state["foot_pos_w"].reshape(steps_, len(legs), 3)[:, leg],
+                  contact=state["contact"].astype(bool)[:, leg], velocity_kernel=coeffs)
     return Recording(sensors=log, truth=truth, spec=spec)
 
 

@@ -13,7 +13,7 @@
   - Hartley $SE_{2+m}(3)$ Contact-Aided Right-Invariant EKF (`hartley_inekf`) and sliding-window Invariant MHE (`hartley_inmhe`).
 - **MHE solvers**: `C++17` `Eigen` Chain-QR Gauss–Newton kernel (`cpp/`, `0` heap allocations after initialization), `NumPy` reference Chain-QR Gauss–Newton, `CasADi`/`Fatrop`, and `acados` (`HPIPM`).
 - **Noise covariance calibration**: `JAX` (`float64`) differentiable EKF (forward-mode AD via `jax.jvp`) and MHE (Implicit Function Theorem) twins optimized against motion-capture velocity and tilt residuals with trust-region Levenberg–Marquardt and 1D velocity NEES bisection (`src/legged_estimation/differentiable/`, `scripts/train.py`).
-- **Datasets**: `datasets/b1/` (Unitree B1 quadruped, 216 s at 200 Hz) and 33 non-fallen OptiTrack trajectories in `datasets/g1_*/` (Unitree G1 29-DoF humanoid, 500 Hz), tracked via Git LFS. Raw BeyondMimic ROS 2 bags can also be imported locally via `scripts/import_takes.py`.
+- **Datasets**: `datasets/b1/` (Unitree B1 quadruped, 216 s at 200 Hz) and `datasets/g1/` (33 non-fallen BeyondMimic Unitree G1 29-DoF OptiTrack trajectories, 500 Hz), tracked via Git LFS. Raw BeyondMimic ROS 2 bags can also be imported locally via `scripts/import_takes.py`.
 - **Deployment targets**: Standalone `C++17` library (`deploy/online_core/`, `Eigen` + `Pinocchio` + `yaml-cpp`, no ROS dependencies) and ROS 2 Jazzy `ros2_control` `ChainableControllerInterface` plugin for `legged_control2` (`deploy/ros2/`).
 
 ## Scope and Limitations
@@ -30,7 +30,7 @@ legged_estimation/
 ├── cpp/                     # C++17 Eigen Chain-QR Gauss-Newton MHE kernel and nanobind extension
 ├── deploy/                  # Standalone C++17 online library (online_core/) and ROS 2 Jazzy packages (ros2/)
 ├── configs/ & robots/       # Estimator configs, stopping policies, Unitree B1 & G1 URDFs and noise YAMLs
-├── datasets/                # Unitree B1 log (b1/) and 33 Unitree G1 OptiTrack takes (g1_*/) via Git LFS
+├── datasets/                # Unitree B1 log (b1/) and 33 BeyondMimic Unitree G1 OptiTrack takes (g1/) via Git LFS
 ├── scripts/                 # CLI scripts: run.py, train.py, check.py, frontend.py, report.py, import_takes.py
 └── docs/                    # Sphinx documentation source
 ```
@@ -42,7 +42,7 @@ Requires Linux `x86-64` (or `aarch64` with `-DLEGGED_NATIVE_ARCH=OFF`), a `C++17
 ```bash
 git clone https://github.com/denglinc/legged_estimation.git
 cd legged_estimation
-git lfs install --local && git lfs pull              # fetch datasets/b1/ and 33 datasets/g1_*/ stores
+git lfs install --local && git lfs pull              # fetch datasets/b1/ and datasets/g1/ stores
 
 mamba env create -f environment.yml && conda activate legged
 pip install --no-build-isolation --no-deps -e .      # Python package and C++17 GN extension

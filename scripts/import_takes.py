@@ -1,6 +1,7 @@
 r"""
-Imports the G1's mocap takes (configs/g1_takes.yaml) into datasets/g1_<bag>_take<i>/: one scripts/import_bag.py --takes
-per bag, run in the bag venv (build/bagenv), several bags at a time, each bag's output in build/imports/<bag>.log:
+Imports the G1's mocap takes (configs/g1_takes.yaml) into datasets/g1/g1_<bag>_take<i>/: one scripts/import_bag.py
+--takes per bag, run in the bag venv (build/bagenv), several bags at a time, each bag's output in
+build/imports/<bag>.log:
 
     python scripts/import_takes.py [--archive path/to/Dataset_beyondmimic.zip] [--bags arma0 wn5 ...] [--jobs 4]
 
@@ -48,6 +49,12 @@ def command(plan: dict, bag: str) -> list[str]:
                   "--settings-of", plan["settings_of"], "--mocap-utc-offset-h", str(plan["mocap_utc_offset_h"])]
 
 
+def _take_dir(name: str) -> Path:
+    grouped = REPO / "datasets" / "g1" / name
+    direct = REPO / "datasets" / name
+    return direct if direct.exists() and not grouped.exists() else grouped
+
+
 def takes_of(plan: dict, bag: str) -> list[str]:
     return [f"g1_{bag}_take{i}" for i in range(1, len(plan["bags"][bag]["takes"]) + 1)]
 
@@ -73,7 +80,7 @@ def main() -> int:
     unknown = sorted(set(bags) - set(plan["bags"]))
     if unknown:
         raise SystemExit(f"no bags {unknown} in {PLAN.relative_to(REPO)}")
-    there = [d for bag in bags for d in takes_of(plan, bag) if (REPO / "datasets" / d).exists()]
+    there = [d for bag in bags for d in takes_of(plan, bag) if _take_dir(d).exists()]
     if there:
         raise SystemExit(f"datasets {there} exist: a store is written once (delete them to import again)")
     if sha256_of(Path(plan["archive"])) != plan["archive_sha256"]:
@@ -89,7 +96,7 @@ def main() -> int:
         codes = dict(pool.map(run, bags))
     for bag in bags:
         for name in takes_of(plan, bag):
-            source = REPO / "datasets" / name / "dataset.yaml"
+            source = _take_dir(name) / "dataset.yaml"
             print(f"{name:24s} {'imported' if source.exists() else 'FAILED'} ({plan['bags'][bag]['split']})")
     failed = [bag for bag, code in codes.items() if code]
     print("failed:", failed or "none", json.dumps({b: str(logs / f"{b}.log") for b in failed}))

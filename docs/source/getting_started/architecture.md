@@ -76,7 +76,7 @@ Within `src/legged_estimation/`, imports point downward along the dependency gra
 | `deploy/ros2/` | ROS 2 Jazzy `legged_control2` `ChainableControllerInterface` plugin and `FrameBridge` adapter |
 | `robots/` | Robot URDFs, contact points, IMU timing/mounting, GMO armature, and calibrated noise YAML files |
 | `configs/` | Estimator configs, stopping policies (`policies.yaml`), benchmark run matrix (`runs.yaml`), G1 take splits |
-| `datasets/` | Unitree B1 dataset (`datasets/b1/`) and 33 Unitree G1 OptiTrack takes (`datasets/g1_*/`) via Git LFS |
+| `datasets/` | Unitree B1 dataset (`datasets/b1/`) and 33 BeyondMimic Unitree G1 OptiTrack takes (`datasets/g1/`) via Git LFS |
 | `scripts/` | CLI scripts: `run.py`, `train.py`, `frontend.py`, `report.py`, `check.py`, `import_takes.py`, `import_bag.py` |
 | `docs/` | Sphinx documentation source |
 

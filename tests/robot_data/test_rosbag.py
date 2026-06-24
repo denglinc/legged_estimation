@@ -18,7 +18,7 @@ import zarr
 from legged_estimation.data import rosbag
 from legged_estimation.data.dataset import is_lfs_pointer, load_dataset_spec
 from legged_estimation.data.preprocessing import stale_mask
-from legged_estimation.paths import DATASETS, ROBOTS
+from legged_estimation.paths import DATASETS, ROBOTS, dataset_dir, iter_dataset_dirs
 from legged_estimation.robot.description import load_robot
 
 DT = 2e-3
@@ -72,9 +72,9 @@ def test_a_dropped_slot_holds_the_previous_cycle_and_events_go_to_the_cycle_they
 
 
 def _g1_walk():
-    store = DATASETS / "g1_walk" / "g1_walk.zarr"
+    store = dataset_dir("g1_walk") / "g1_walk.zarr"
     if not (store / ".zattrs").exists() or is_lfs_pointer(store / ".zattrs"):
-        pytest.skip("datasets/g1_walk holds no data here (git lfs pull)")
+        pytest.skip("datasets/g1/g1_walk holds no data here (git lfs pull)")
     from legged_estimation.pipeline import load_recording
 
     return load_recording("g1_walk")
@@ -84,7 +84,7 @@ def _g1_walk():
 def test_on_the_walk_log_the_grid_fills_the_dropped_cycles_as_stale_samples():
     recording = _g1_walk()
     log = recording.sensors
-    root = zarr.open_group(str(DATASETS / "g1_walk" / "g1_walk.zarr"), mode="r")
+    root = zarr.open_group(str(dataset_dir("g1_walk") / "g1_walk.zarr"), mode="r")
     cycles = root["data/sensor/stamp_ns"].shape[0]
     assert log.steps == 138453 and cycles == 138174 and np.array_equal(log.t, np.arange(log.steps) * log.dt)
     assert log.dt == DT and log.contact_signal.shape == (log.steps, 2) and recording.truth is None
@@ -111,17 +111,16 @@ def test_another_description_of_the_robot_reads_its_joints_by_name():
 
 
 @pytest.mark.g1
-@pytest.mark.parametrize("name", sorted(d.name for d in (DATASETS.iterdir() if DATASETS.is_dir() else ())
-                                        if (d / "dataset.yaml").exists()
-                                        and "adapter: rosbag" in (d / "dataset.yaml").read_text()
-                                        and (d / "MANIFEST.sha256").exists()))
+@pytest.mark.parametrize("name", [d.name for d in iter_dataset_dirs(DATASETS)
+                                  if "adapter: rosbag" in (d / "dataset.yaml").read_text()
+                                  and (d / "MANIFEST.sha256").exists()])
 def test_every_imported_store_holds_its_manifest_and_its_arrays_sums(name):
     """
     Every file of the manifest has its sum, the directory holds nothing else but this repository's own files, and the
     store's arrays have the sums its attrs record; a dataset that reads another's store (../<dataset>/) lists that
     store's files and holds none of its own.
     """
-    root = DATASETS / name
+    root = dataset_dir(name)
     entries = {}
     for line in (root / "MANIFEST.sha256").read_text().splitlines():
         digest, path = line.split(maxsplit=1)
@@ -146,9 +145,9 @@ def test_the_bags_urdf_is_the_robots_in_every_joint():
     The URDF the robot ran (the bag's /robot_description) and robots/g1_29dof's: every movable joint's placement and
     axis equal; the inertias equal but the torso's, where the bag's merges a lidar and a camera (72 g).
     """
-    path = DATASETS / "g1_walk" / "robot_description.urdf"
+    path = dataset_dir("g1_walk") / "robot_description.urdf"
     if not path.exists():
-        pytest.skip("datasets/g1_walk holds no data here")
+        pytest.skip("datasets/g1/g1_walk holds no data here")
     ran = pin.buildModelFromXML(path.read_text())
     ours = pin.buildModelFromUrdf(str(load_robot("g1_29dof").urdf))
     assert [ran.names[i] for i in range(1, ran.njoints)] == [ours.names[i] for i in range(1, ours.njoints)]

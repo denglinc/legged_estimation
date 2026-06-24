@@ -527,7 +527,7 @@ def load_runs(path: Path | None = None, datasets_dir: Path | None = None) -> dic
         - runs: ordered mapping from run name to RunConfig
     """
     from legged_estimation.config import Reader, load_yaml
-    from legged_estimation.paths import CONFIGS, DATASETS, ROBOTS
+    from legged_estimation.paths import CONFIGS, DATASETS, ROBOTS, iter_dataset_dirs
 
     path = CONFIGS / "runs.yaml" if path is None else Path(path)
     datasets_dir = DATASETS if datasets_dir is None else Path(datasets_dir)
@@ -540,7 +540,7 @@ def load_runs(path: Path | None = None, datasets_dir: Path | None = None) -> dic
             raise ValueError(f"{v.where}: {PLAIN} is the run without a variant and is not defined")
         variants[key] = _variant(v.section(key))
     v.done()
-    known = sorted(p.parent.name for p in datasets_dir.glob("*/dataset.yaml"))
+    known = [d.name for d in iter_dataset_dirs(datasets_dir)]
     runs: dict[str, RunConfig] = {}
     for i, g in enumerate(r.items("groups")):
         optional = g.bool("optional") if "optional" in g.keys() else False

@@ -4,7 +4,7 @@
 
 ## 1. Clone Repository and Pull Git LFS Datasets
 
-Both `datasets/b1/` (Unitree B1 quadruped, 216 s at 200 Hz) and the 33 non-fallen OptiTrack trajectories in `datasets/g1_*/` (Unitree G1 29-DoF humanoid, 500 Hz), together with robot meshes, are stored via Git LFS:
+Both `datasets/b1/` (Unitree B1 quadruped, 216 s at 200 Hz) and `datasets/g1/` (33 non-fallen BeyondMimic OptiTrack trajectories on Unitree G1 29-DoF, 500 Hz), together with robot meshes, are stored via Git LFS:
 
 ```bash
 git clone https://github.com/denglinc/legged_estimation.git
@@ -73,7 +73,7 @@ ctest --test-dir build/online --output-on-failure
 
 ### 4.4 Documentation Site
 
-Builds this documentation locally with Sphinx and `sphinx_rtd_theme`:
+Builds this documentation locally with Sphinx and `sphinx-book-theme`:
 
 ```bash
 pip install -r docs/requirements.txt
