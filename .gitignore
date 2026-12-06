@@ -3,7 +3,7 @@ build/
 docs/_build/
 install/
 log/
-results/
+/results/
 __pycache__/
 *.py[cod]
 *.so
