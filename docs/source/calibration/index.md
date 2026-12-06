@@ -88,11 +88,11 @@ The training objective (`src/legged_estimation/differentiable/loss.py`) reproduc
 $$
 \begin{aligned}
 \hat{\mathbf v}^{\mathrm{band}} &= \boldsymbol\kappa \star \int_0^t \hat{\mathbf v}_b(\tau)\,\mathrm d\tau, &
-\mathbf e_{v,k} &= ({}^{\mathcal W}\hat{\mathbf R}_{\mathcal B_k})^\top \hat{\mathbf v}^{\mathrm{band}}_k - \mathbf v_{b,k}^{\mathrm{truth}}, \\
-\boldsymbol\phi_{W,k} &= {}^{\mathcal W}\hat{\mathbf R}_{\mathcal B_k}\operatorname{Log}\!\Big(({}^{\mathcal W}\hat{\mathbf R}_{\mathcal B_k})^\top {}^{\mathcal W}\mathbf R_{\mathcal B_k}^{\mathrm{truth}}\Big), &
+\mathbf e_{v,k} &= ({}^{\mathcal W}\hat{\mathbf R}_{\mathcal B_k})^\top \hat{\mathbf v}^{\mathrm{band}}_k - {}^{\mathcal B}\mathbf v_{b,k}^{\mathrm{truth}}, \\
+\boldsymbol\phi_{W,k} &= \operatorname{Log}\!\Big({}^{\mathcal W}\mathbf R_{\mathcal B_k}^{\mathrm{truth}}\,({}^{\mathcal W}\hat{\mathbf R}_{\mathcal B_k})^\top\Big), &
 \mathbf e_{t,k} &= (\boldsymbol\phi_{W,k})_{xy} - \overline{(\boldsymbol\phi_{W})_{xy}}^{\,\text{first second}}, \\
 \mathbf r &= \begin{bmatrix} \mathbf e_v / \sigma_v \\ \mathbf e_t / \sigma_t \end{bmatrix}, &
-L(\boldsymbol\theta) &= \frac{1}{2m}\lVert\mathbf r\rVert^2 = \frac{1}{2}\,\overline{\lVert\mathbf r\rVert^2}.
+L(\boldsymbol\theta) &= \frac{1}{2M}\lVert\mathbf r\rVert^2 = \frac{1}{2}\,\overline{\lVert\mathbf r\rVert^2}.
 \end{aligned}
 $$
 

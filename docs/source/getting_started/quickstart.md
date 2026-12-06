@@ -18,8 +18,8 @@ estimator_mhe = OnlineEstimator("g1_29dof", estimator="hartley_inmhe", solver="g
 # Feed sensor packets sample by sample (returns None during startup still window)
 estimate = estimator.step(Reading(t, q, qd, tau, acc, gyro, cycle=k))
 if estimate is not None:
-    p_wb, v_wb, R_wb = estimate.p, estimate.v, estimate.R
-    b_w, b_a = estimate.b_w, estimate.b_a
+    p_wb, v_wb, R_wb = estimate.x.p, estimate.x.v, estimate.x.R_WB
+    b_w, b_a = estimate.x.b_w, estimate.x.b_a
 ```
 
 :::{note}

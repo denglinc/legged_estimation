@@ -10,7 +10,7 @@ import sphinx_book_theme
 project = "legged_estimation"
 copyright = "2026, Denglin Cheng and Contributors"
 author = "Denglin Cheng"
-release = "0.2.0"
+release = "2.0.0"
 
 extensions = [
     "myst_parser",

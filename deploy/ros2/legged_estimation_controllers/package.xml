@@ -2,7 +2,7 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
   <name>legged_estimation_controllers</name>
-  <version>0.2.0</version>
+  <version>2.0.0</version>
   <description>Drop-in ROS 2 Jazzy ros2_control ChainableControllerInterface state estimator plugin for legged_control2 (Hartley InMHE/InEKF, Bloesch MHE/OC-EKF, and LKF).</description>
   <maintainer email="denglinc@users.noreply.github.com">denglinc</maintainer>
   <license>BSD-3-Clause</license>

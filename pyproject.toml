@@ -4,7 +4,7 @@ build-backend = "scikit_build_core.build"
 
 [project]
 name = "legged-estimation"
-version = "0.2.0"
+version = "2.0.0"
 description = "legged_estimation: Legged Estimation and Calibration — differentiable auto-calibration (JAX) and real-time proprioceptive state estimation (EKF/MHE)"
 readme = "README.md"
 license = "BSD-3-Clause"

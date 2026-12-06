@@ -127,7 +127,7 @@ def b1_table(runs: dict[str, RunResult]) -> str:
     """
     The B1 runs' numbers (evaluation/metrics.py summarize, solver_numbers).
     """
-    lines = ["| run | vel all / trot, cm/s | tilt trot, deg | NEES vel | drift, % of distance | yaw, deg | z end, cm "
+    lines = ["| run | vel all / trot, cm/s | roll / pitch trot, deg | NEES vel | drift, % of distance | yaw, deg | z end, cm "
              "| solver ms p50 / p99 |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     for suffix in B1_RUNS:
         run = runs.get(f"b1_{suffix}")

@@ -1,6 +1,6 @@
 # Benchmarks & Results
 
-All four estimators (Bloesch OC-EKF, Hartley InEKF, Bloesch MHE, Hartley InMHE), all four MHE solver backends, and the JAX differentiable calibration pipeline are benchmarked end-to-end on real hardware logs from two distinct legged platforms:
+All four estimators (Bloesch OC-EKF, Hartley InEKF, Bloesch OC-MHE, Hartley InMHE), all four MHE solver backends, and the JAX differentiable calibration pipeline are benchmarked end-to-end on real hardware logs from two distinct legged platforms:
 
 - **Unitree B1 (12-DoF Quadruped, 200 Hz)**: A 216 s hardware log (`datasets/b1/`) spanning standing, posture maneuvers, and a 158 s continuous trot with full motion-capture ground truth.
 - **Unitree G1 (29-DoF & 23-DoF Humanoid, 500 Hz)**: 48 [BeyondMimic](https://beyondmimic.github.io/) hardware logs — 42 OptiTrack motion-capture takes (27 train / 15 held-out) of dynamic skills plus 6 long truth-free logs (walk, run, side flip, double high kick, taekwondo clips).
@@ -12,7 +12,7 @@ All four estimators (Bloesch OC-EKF, Hartley InEKF, Bloesch MHE, Hartley InMHE),
 | **Hartley InEKF** *(default)* | **4.05 cm/s** | **22.3 cm/s** | 0.59 / 0.47 ms | **0.022 / 0.024 ms** | **0** |
 | **Hartley InMHE** *(C++ GN, `p3`)* | **4.05 cm/s** | **22.3 cm/s** | **0.59 / 0.40 ms** | 0.59 / 0.88 ms | **0** |
 | **Bloesch OC-EKF** | **4.04 cm/s** | 23.3 cm/s | **0.40 / 0.35 ms** | **0.020 / 0.022 ms** | **0** |
-| **Bloesch MHE** *(C++ GN, `p3`)* | 4.07 cm/s | 23.4 cm/s | 0.83 / 0.53 ms | 0.53 / 0.68 ms | **0** |
+| **Bloesch OC-MHE** *(C++ GN, `p3`)* | 4.07 cm/s | 23.4 cm/s | 0.83 / 0.53 ms | 0.53 / 0.68 ms | **0** |
 
 ## Key Empirical Findings
 

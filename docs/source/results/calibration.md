@@ -15,9 +15,17 @@ A calibration route passes acceptance only if it converges from **both** starts 
 
 ![Bad-Start Rescue on Unseen Held-Out Trot (152.6 to 4.59 cm/s)](/figures/readme/calibration_bad_start.png)
 
-![LM Loss Convergence on Unitree B1: EKF vs MHE from Both Bad Starts](/figures/results_calibration/losses.png)
+::::{grid} 1 2 2 2
+:gutter: 2
 
-![JAX Calibration Loss vs Iteration](/figures/readme/calibration_loss.png)
+:::{grid-item-card} Nominal Start (`pretuning`)
+![Trust-Region LM Loss from Nominal Start](/figures/readme/calibration_loss_pretuning.png)
+:::
+
+:::{grid-item-card} Degraded Start (`trust_imu`)
+![Trust-Region LM Loss from Degraded Start](/figures/readme/calibration_loss_trust_imu.png)
+:::
+::::
 
 ### Optimization Convergence (All 12 Fits)
 

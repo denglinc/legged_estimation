@@ -36,7 +36,7 @@ Causal, estimation-independent **Generalized Momentum Observer** in Pinocchio wi
 :link: source/ekf/index
 :link-type: doc
 
-**Bloesch OC-EKF** and **Hartley $SE_{2+m}(3)$ InEKF**, each lifted to sliding-window MHE with exact $N = 0$ equivalence identities and a zero-heap-allocation **C++17 Gauss–Newton kernel** (`< 0.6 ms/step` at 500 Hz).
+**Bloesch OC-EKF** and **Hartley $\mathrm{SE}_{2+m}(3)$ InEKF**, each lifted to sliding-window MHE (**OC-MHE** & **InMHE**) with exact $N = 0$ equivalence identities and a zero-heap-allocation **C++17 Gauss–Newton kernel** (`< 0.6 ms/step` at 500 Hz).
 :::
 
 :::{grid-item-card} Differentiable Auto-Calibration (JAX)
@@ -55,7 +55,7 @@ Run in Python (`OnlineEstimator`), standalone zero-allocation C++17 (`deploy/onl
 ::::
 
 :::{note}
-Looking for the original `arXiv:2510.11539` prototype implementations? See archive tag [`v1.0-paper`](https://github.com/denglinc/legged_estimation/tree/v1.0-paper).
+**Paper-to-Code Map (`arXiv:2510.11539`)**: The `main` branch hosts the unified OC-EKF / InEKF / OC-MHE / InMHE stack, torque-only GMO contact front end, JAX trust-region LM / IFT / NEES calibration (Unitree B1 & G1), and C++17 / ROS 2 deployment. The original dense-SPD Frank–Wolfe & joint four-foot / base-to-marker kinematic offset calibration prototype (STRIDE & B1) is archived at tag [`v1.0-paper`](https://github.com/denglinc/legged_estimation/tree/v1.0-paper).
 :::
 
 ```{toctree}

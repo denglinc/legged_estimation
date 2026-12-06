@@ -13,8 +13,9 @@ $$
 \quad\Longleftrightarrow\quad
 \big(\mathbf H + \lambda\mathbb I\big)\boldsymbol\Delta(\lambda) = -\mathbf g,
 \qquad
-\mathbf H = \mathbf J^\top\mathbf J,\quad \mathbf g = \mathbf J^\top\mathbf r,\quad \lambda \ge 0 .
+\lambda \ge 0,\quad \lambda(\lVert\boldsymbol\Delta\rVert_2 - \rho) = 0,
 $$
+where $\mathbf H = \mathbf J^\top\mathbf J$ and $\mathbf g = \mathbf J^\top\mathbf r$.
 
 ### Exact Spectral Trust-Region Subproblem (`optimize.trust_step`)
 
