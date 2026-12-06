@@ -1,5 +1,6 @@
 # Build products, caches and results are never committed (brief, git).
 build/
+docs/_build/
 install/
 log/
 results/

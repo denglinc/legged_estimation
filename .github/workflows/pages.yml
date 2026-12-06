@@ -1,10 +1,10 @@
-# Builds the documentation site (site/build.sh) and deploys it to GitHub Pages on pushes to main.
+# Builds the Sphinx Book Theme documentation site and deploys it to GitHub Pages on pushes to main.
 name: Pages
 
 on:
   push:
     branches: [main]
-    paths: ["docs/**", "site/**", ".github/workflows/pages.yml"]
+    paths: ["docs/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -21,10 +21,17 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - name: Install pandoc
-        run: sudo apt-get update && sudo apt-get install -y pandoc && pandoc --version | head -n 1
-      - name: Build static documentation site
-        run: bash site/build.sh _site
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: docs/requirements.txt
+      - name: Install Sphinx documentation dependencies
+        run: pip install -r docs/requirements.txt
+      - name: Build Sphinx documentation site
+        run: |
+          sphinx-build -W --keep-going -b html docs _site
+          touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

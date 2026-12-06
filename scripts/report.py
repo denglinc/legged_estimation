@@ -1,7 +1,7 @@
 r"""
 The results pages' tables and figures, from the runs of the matrix (scripts/run.py) and the calibration's fits
-(scripts/train.py): each table into its page, docs/results_<page>.md, between "<!-- report: <name> -->" and
-"<!-- /report -->", each figure into docs/figures/<page>/:
+(scripts/train.py): each table into its page, docs/source/results/<page>.md, between "<!-- report: <name> -->" and
+"<!-- /report -->", each figure into docs/figures/results_<page>/:
 
     python scripts/report.py b1 [--runs results/runs/<commit12>]
     python scripts/report.py g1 [--runs results/runs/<commit12>]
@@ -31,6 +31,7 @@ from legged_estimation.evaluation import metrics  # noqa: E402
 from legged_estimation.paths import REPO_ROOT, RESULTS  # noqa: E402
 
 DOCS = REPO_ROOT / "docs"
+RESULTS_DOCS = DOCS / "source" / "results"
 ESTIMATORS = {"bloesch_ekf": "Bloesch EKF", "hartley_inekf": "Hartley InEKF", "bloesch_mhe_gn": "Bloesch MHE",
               "hartley_inmhe_gn": "Hartley InMHE"}  # the four on the custom kernel, by run suffix
 COLOURS = {"bloesch_ekf": "#1f77b4", "hartley_inekf": "#d62728", "bloesch_mhe_gn": "#17becf",
@@ -91,7 +92,7 @@ def write_table(page: str, name: str, text: str) -> None:
     """
     Writes a table into its page between its markers, which the page must hold.
     """
-    path = DOCS / f"{page}.md"
+    path = RESULTS_DOCS / f"{page}.md"
     body = path.read_text()
     pattern = re.compile(rf"(<!-- report: {re.escape(name)} -->\n).*?(<!-- /report -->)", re.S)
     if not pattern.search(body):
@@ -331,11 +332,11 @@ def main() -> int:
         return 0
     runs = newest_runs(args.runs or newest_commit("runs", f"{args.page}_"))
     if args.page == "b1":
-        write_table("results_b1", "b1_runs", b1_table(runs))
+        write_table("b1", "b1_runs", b1_table(runs))
         b1_figures(runs)
     else:
         for name, text in g1_tables(runs).items():
-            write_table("results_g1", name, text)
+            write_table("g1", name, text)
         g1_figures(runs)
     print(f"{args.page}: {len(runs)} runs read")
     return 0

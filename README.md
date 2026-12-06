@@ -143,7 +143,7 @@ Held-out evaluation on **Unitree B1** (200 Hz trot) and **Unitree G1** (500 Hz [
 
 ## Documentation, Citation & License
 
-- **Documentation**: [Docs Home](https://denglinc.github.io/legged_estimation/) · [Deploy Guide](deploy/README.md) · [EKF Math](https://denglinc.github.io/legged_estimation/contact_aided_ekf.html) · [MHE Math](https://denglinc.github.io/legged_estimation/contact_aided_mhe.html) · [Calibration](https://denglinc.github.io/legged_estimation/calibration.html) · [B1 Results](https://denglinc.github.io/legged_estimation/results_b1.html) · [G1 Results](https://denglinc.github.io/legged_estimation/results_g1.html)
+- **Documentation**: [Docs Home](https://denglinc.github.io/legged_estimation/) · [Contact GMO](https://denglinc.github.io/legged_estimation/source/foundations/contact_gmo.html) · [EKF](https://denglinc.github.io/legged_estimation/source/ekf/index.html) · [MHE & Solvers](https://denglinc.github.io/legged_estimation/source/mhe/index.html) · [Calibration](https://denglinc.github.io/legged_estimation/source/calibration/index.html) · [Results (B1 & G1)](https://denglinc.github.io/legged_estimation/source/results/index.html) · [Deploy Guide](https://denglinc.github.io/legged_estimation/source/deployment.html)
 
 ```bibtex
 @inproceedings{cheng2026legged_bilevel_calibration,
